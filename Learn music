@@ -1,0 +1,101 @@
+// SongList.js
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+
+const songs = [
+  { title: 'Twinkle Twinkle', difficulty: 'Beginner', instrument: 'Piano' },
+  { title: 'Mozart Symphony No. 40', difficulty: 'Advanced', instrument: 'Piano' },
+  { title: 'Super Mario Theme', difficulty: 'Intermediate', instrument: 'Piano' },
+];
+
+const SongList = ({ navigation }) => {
+  return (
+    <View style={styles.container}>
+      {songs.map((song, index) => (
+        <TouchableOpacity
+          key={index}
+          style={styles.songItem}
+          onPress={() => navigation.navigate('SongDetail', { song })}
+        >
+          <Text style={styles.songText}>{song.title}</Text>
+          <Text style={styles.songText}>{song.difficulty}</Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+  },
+  songItem: {
+    padding: 10,
+    backgroundColor: '#f0f0f0',
+    marginBottom: 10,
+    borderRadius: 8,
+  },
+  songText: {
+    fontSize: 18,
+    color: '#333',
+  },
+});
+
+export default SongList;
+// SongDetail.js
+import React from 'react';
+import { View, Text, Button, StyleSheet } from 'react-native';
+
+const SongDetail = ({ route }) => {
+  const { song } = route.params;
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>{song.title}</Text>
+      <Text style={styles.info}>Difficulty: {song.difficulty}</Text>
+      <Text style={styles.info}>Instrument: {song.instrument}</Text>
+      <Button title="Start Learning" onPress={() => alert('Start Playing')} />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+  },
+  info: {
+    fontSize: 18,
+    color: '#666',
+  },
+});
+
+export default SongDetail;
+// App.js
+import * as React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import SongList from './SongList';
+import SongDetail from './SongDetail';
+
+const Stack = createStackNavigator();
+
+function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="SongList">
+        <Stack.Screen name="SongList" component={SongList} /
+        <Stack.Screen name="SongDetail" component={SongDetail} />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
+
+export default App;
+
